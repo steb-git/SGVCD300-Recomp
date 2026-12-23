@@ -230,26 +230,4 @@ This is a fan preservation project. It isn't affiliated with the makers of the d
 
 ## AI disclosure
 
-I made this project with a lot of help from AI, and I'd rather say so plainly than have you wonder.
-
-**The tool:** Claude, by Anthropic, used through Claude Code.
-
-**What the AI did**
-
-- Wrote most, if not all, of the code: the NES core, the recompiler, the disc importer, both programs and the build scripts.
-- Did much of the reverse engineering with me: reading the disc's MIPS code, finding the NES games inside, and working out the patched instructions.
-- Wrote and ran the automated tests, including the frame-by-frame comparison above.
-- Made the game, shader and .iso menu pictures by running the program without a window, and drafted this README and the other documents.
-
-**What I did**
-
-- Brought the disc, the disc image, the hardware notes and the idea.
-- Decided what to build and how it should behave: the menu, the controls, the rumble, the shaders, the two looks, and leaving the games out.
-- Tried it on my own PC with my own controller, and sent things back when they were wrong.
-- Took the screenshots of the program's windows.
-
-**What that means for you**
-
-- No AI runs inside the program. It doesn't send anything anywhere, and the games are translated by an ordinary compiler on your PC.
-- The games and menu art are the disc's originals. None of it is AI-generated or AI-upscaled.
-- AI-written code can have mistakes that look convincing. The tests cover a lot but not everything, so bug reports and corrections are very welcome.
+Most of the code and this README were written by AI (Claude, by Anthropic), with me directing, making the decisions and testing on my own PC. No AI runs inside the program, and none of the games or menu art is AI-made.
