@@ -230,4 +230,4 @@ This is a fan preservation project. It isn't affiliated with the makers of the d
 
 ## AI disclosure
 
-Most of the code and this README were written by AI (Claude, by Anthropic), with me directing, making the decisions and testing on my own PC. No AI runs inside the program, and none of the games or menu art is AI-made.
+Most of the underlying code infrastructure were written by AI (Claude, by Anthropic) for reverse engineering, with me directing, making the decisions and testing on my own PC. No AI runs inside the program, and none of the games or menu art is AI-made.
