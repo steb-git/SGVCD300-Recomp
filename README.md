@@ -130,6 +130,9 @@ In the menu, left and right change the page. F11 switches fullscreen. Most games
 
 ## How it works (for developers)
 
+<details>
+<summary><b>Click to open: what's on the disc, how the games are recompiled, and how it was tested</b></summary>
+
 ### What's on the disc
 
 The disc is a Video CD with some extra folders:
@@ -189,6 +192,8 @@ The Classic program can run without a window, which is handy for testing. This r
 ```
 SGVCD300-Recompiled-Classic.exe --filter 7 --shot 3 900 picture.bmp
 ```
+
+</details>
 
 ## Build it yourself
 
