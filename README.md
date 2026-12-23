@@ -75,12 +75,19 @@ A BIN/CUE rip is best. An `.iso` has all the games too, but that format can't ho
 
 | Program | Look | Runs on | Size |
 |---|---|---|---|
-| [SGVCD300-Recompiled-Modern.exe](https://github.com/steb-git/SGVCD300-Recomp/raw/main/bin/SGVCD300-Recompiled-Modern.exe) | Windows 11 style (WinUI 3) | Windows 10 (2004 or later) and 11 | about 34 MB |
-| [SGVCD300-Recompiled-Classic.exe](https://github.com/steb-git/SGVCD300-Recomp/raw/main/bin/SGVCD300-Recompiled-Classic.exe) | Plain window with a menu bar (SDL2) | Windows 8, 10 and 11 | about 1 MB |
+| [SGVCD300-Recompiled-Modern.exe](https://github.com/steb-git/SGVCD300-Recomp/releases/latest/download/SGVCD300-Recompiled-Modern.exe) | Windows 11 style (WinUI 3) | Windows 10 (2004 or later) and 11 | about 34 MB |
+| [SGVCD300-Recompiled-Classic.exe](https://github.com/steb-git/SGVCD300-Recomp/releases/latest/download/SGVCD300-Recompiled-Classic.exe) | Plain window with a menu bar (SDL2) | Windows 8, 10 and 11 | about 1 MB |
 
 Both are 32-bit programs, so they run on x86 and x64 PCs, and should run on ARM64 PCs through Windows' built-in emulation (I haven't tested ARM64). They share the imported disc, so you only import once. The programs aren't code-signed, so Windows SmartScreen may warn you the first time. You can also [build them yourself](#build-it-yourself).
 
-Please don't rename the Modern `.exe`, because it stops working if you do.
+**What Modern (WinUI 3) needs**
+
+- Windows 10 version 2004 (build 19041) or later, or Windows 11. For older Windows, use Classic.
+- Nothing to install first: .NET 10, the Windows App SDK and Win2D are inside the `.exe`.
+- About 150 MB of free space: 70 MB that it unpacks to your temporary folder on the first start (so that start is slower), and 75 MB for your imported disc and the recompiled games.
+- Its original file name. Please don't rename the `.exe`, because it stops working if you do.
+
+I've only run both programs on Windows 11 so far.
 
 ## First start
 
