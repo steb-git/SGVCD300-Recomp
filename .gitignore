@@ -6,3 +6,5 @@ src/winui/obj/
 .vs/
 # settings the programs save next to themselves when run from here
 settings.ini
+# error report the Modern program writes next to itself
+crash.txt

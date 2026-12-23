@@ -2,7 +2,7 @@
 
 **The "Super Game VCD 300" disc, running on a Windows PC without the DVD player.**
 
-![The disc's own game menu, page 1 of 30](docs/screenshots/menu.png)
+![The disc's own game menu in the Modern program](docs/screenshots/modern-menu.png)
 
 If you grew up around DVD players that came with a bonus game disc, you may already know this menu. I played these games as a kid: you put the disc in, a loud and colourful menu came up, and there were 300 games to choose from, some of them with very creative spelling.
 
@@ -36,6 +36,14 @@ The menu pictures come straight from your disc, with the bouncing arrow to pick 
 
 *1942, Adventure Island, Twin Bee and Contra, running recompiled.*
 
+### Two looks: Modern and Classic
+
+| Modern (Windows 11 style) | Classic (small and plain) |
+|---|---|
+| ![Contra in the Modern program](docs/screenshots/modern-game.png) | ![Bomb Jack in the Classic program](docs/screenshots/classic-game.png) |
+
+Same games, same features. Pick the one you like, or the one your PC can run.
+
 ### Recompiled on your PC, and it learns as you play
 
 When you add your disc, every game is translated and compiled for your computer. That takes a few seconds for all of them. If a game reaches code the program hadn't found yet, it notes that and recompiles the game when you leave it.
@@ -50,11 +58,19 @@ When you add your disc, every game is translated and compiled for your computer.
 
 The others are Sharp smooth, Smooth, Scale2x and Scale3x. The curved CRT has a slight bulge, like the tube TVs these discs were played on.
 
+You can switch while a game is running:
+
+![The shader menu open over a game](docs/screenshots/modern-shaders.png)
+
 ### Controllers, with rumble
+
+![The Controllers window](docs/screenshots/modern-controllers.png)
 
 Xbox, PlayStation, Switch Pro, Stadia and other controllers that SDL2 recognises work. NES games never had rumble, so the program makes its own by listening for the deep, loud noises in each game, such as explosions and engines.
 
 ### It checks your disc
+
+<img src="docs/screenshots/modern-import.png" alt="A finished import with the detailed log open" width="500">
 
 Each of the 300 games and 30 menu pictures is compared with a known-good copy, and the program tells you if something differs. An import log shows what was done, in a simple or a detailed view.
 
@@ -66,7 +82,6 @@ A BIN/CUE rip is best. An `.iso` has all the games too, but that format can't ho
 
 ### And the rest
 
-- Two looks: **Modern** (Windows 11 style) and **Classic** (a small, plain window).
 - Resizable window, and fullscreen with F11.
 - Single `.exe` files with nothing to install.
 - One hidden easter egg in Modern. I won't say where.
@@ -90,6 +105,8 @@ Both are 32-bit programs, so they run on x86 and x64 PCs, and should run on ARM6
 I've only run both programs on Windows 11 so far.
 
 ## First start
+
+![The Add your disc screen](docs/screenshots/modern-add-disc.png)
 
 1. Run the program. It asks for your disc.
 2. Choose the `.cue` file of your disc image (a `.bin` or `.iso` also works), or drop it on the window.
@@ -222,13 +239,14 @@ I made this project with a lot of help from AI, and I'd rather say so plainly th
 - Wrote most, if not all, of the code: the NES core, the recompiler, the disc importer, both programs and the build scripts.
 - Did much of the reverse engineering with me: reading the disc's MIPS code, finding the NES games inside, and working out the patched instructions.
 - Wrote and ran the automated tests, including the frame-by-frame comparison above.
-- Took the screenshots (they are real output from the program) and drafted this README and the other documents.
+- Made the game, shader and .iso menu pictures by running the program without a window, and drafted this README and the other documents.
 
 **What I did**
 
 - Brought the disc, the disc image, the hardware notes and the idea.
 - Decided what to build and how it should behave: the menu, the controls, the rumble, the shaders, the two looks, and leaving the games out.
 - Tried it on my own PC with my own controller, and sent things back when they were wrong.
+- Took the screenshots of the program's windows.
 
 **What that means for you**
 
