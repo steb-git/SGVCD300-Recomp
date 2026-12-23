@@ -76,9 +76,9 @@ Each of the 300 games and 30 menu pictures is compared with a known-good copy, a
 
 ### BIN/CUE or ISO
 
-![The menu the program draws for .iso files](docs/screenshots/menu-iso.png)
+<img src="docs/screenshots/classic-add-disc.png" alt="The Classic program asking for a BIN/CUE or ISO disc image" width="500">
 
-A BIN/CUE rip is best. An `.iso` has all the games too, but that format can't hold this disc's menu pictures. If you use one, the program draws its own menu, shown above.
+A BIN/CUE rip is best. An `.iso` has all the games too, but that format can't hold this disc's menu pictures. If you use one, the program draws its own menu instead.
 
 ### And the rest
 
