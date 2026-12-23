@@ -1,0 +1,81 @@
+SGVCD300 - CONTROL MAPPINGS
+===========================
+
+CONTROLLER (NES layout)
+-----------------------
+In the menu:
+D-pad / left stick (up, down)   Move the selection
+D-pad left / right, LB / RB     Previous / next menu page
+A or Start                      Start the selected game
+
+In a game:
+D-pad / left stick              NES D-pad
+A, B, Start                     NES A, B, Start
+Back                            NES Select
+Start + Back                    Reset the game (either order)
+Back + B                        Close the game and return to the menu (either order)
+
+KEYBOARD
+--------
+In the menu:
+Arrow Up / Down                 Move the selection (D-pad)
+Arrow Left / Right              Previous / next menu page
+Z (A) or Enter (Start)          Start the selected game
+Mouse move / left click         Move the selection / start the game in that row
+
+In a game:
+Arrows                          NES D-pad
+Z / X / Enter                   NES A / B / Start
+Right Shift                     NES Select
+Enter + Right Shift             Reset the game (Start + Select, either order)
+Right Shift + X                 Close the game and return to the menu (Select + B, either order)
+F11 or Alt+Enter                Fullscreen on/off (windowed fullscreen, no menu bar)
+Esc                             Leave fullscreen; otherwise quit
+
+WINDOW MENU BAR
+---------------
+Game      Home (back to the game menu, = Select + B), Reset game (= Start + Select), Exit (= Esc)
+          Disc... (Recompiled programs: details of your disc, import log, import another, remove)
+View      Fullscreen (windowed): F11 or Alt+Enter; Esc leaves fullscreen first
+          Shader: Sharp (nearest pixel), Sharp smooth (even pixels), Smooth (bilinear),
+          Scale2x, Scale3x, Scale4x (round off the staircase edges of the pixel art),
+          CRT (scanlines), CRT curved (a slightly bulging TV tube)
+Controls  Check for controllers (lists pads, gives a short test rumble), Rumble on/off,
+          Show controls
+Help      About SGVCD300
+The window can be resized by dragging its edges; the picture keeps its shape.
+The shader, rumble and fullscreen choices are saved in settings.ini next to the program.
+The game pauses while a menu or message box is open.
+
+NOTES
+-----
+- Select works as on a NES pad: on most title screens it moves between options such as
+  1 PLAYER / 2 PLAYERS, and some games use it in play (weapon or item switch, map).
+- Start + Select and Select + B work in either order. The buttons of a combination are not
+  passed to the game until they are all released, so a reset does not also press Start on the
+  title screen.
+- Holding B (run or fire in many games) and then pressing Select returns to the menu. If a game
+  needs Select while B is held, that is a conflict with this mapping.
+- Games are numbered 1 to 300, as on the disc. Game N runs the NES image inside
+  NEWROM\G<N>.BIN. G151-G300 are copies of G001-G150 in a different order.
+- Every game's program is recompiled into native code on this PC (nothing translated is shipped).
+  Code the recompiler has not found yet runs on a decode cache, and is recompiled when you leave
+  the game. The NES picture and sound chips are emulated.
+- Most games start from their title screen with Start only (pad: the Start / menu button,
+  keyboard: Enter). A and B usually do nothing until the game begins.
+- Rumble: the controller rumbles on the game's loud, low sounds (explosions, crashes, engine
+  roars), taken from the NES sound chip's noise channel. Works the same for every game.
+  Turn it off with Controls > Rumble (saved), or for one run with --no-rumble.
+
+COMMAND LINE (Classic program)
+------------------------------
+--start N              open straight into game N
+--filter N             shader 0-7 for this run, in the order of View > Shader
+--interp               interpreter only (no recompiled code), for comparison
+--no-recomp            decode cache only (no recompiled code)
+--no-rumble            no controller rumble
+--import FILE          Recompiled program: import a .cue, .bin or .iso without the window
+--library FILE         Recompiled program: use another imported disc file
+--start N --autoplay S test: no window, plays game N by script for S seconds, sound written to a
+                       file (does not use your controller)
+--shot N F OUT.bmp     test: no window, runs game N for F frames and saves the picture

@@ -1,0 +1,8 @@
+# build.cmd work files (the finished programs go to bin\)
+build/
+src/winui/bin/
+src/winui/obj/
+*.user
+.vs/
+# settings the programs save next to themselves when run from here
+settings.ini

@@ -1,0 +1,92 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SGVCD300, WinUI 3 front end (x64, unpackaged, self-contained). The engine (NES core, menu, sound,
+       controllers) is ..\engine\engine.dll, built from the same C source as the SDL builds. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>SGVCD300</RootNamespace>
+    <AssemblyName>SGVCD300</AssemblyName>
+    <!-- x64 by default; the release build (release\build.cmd) publishes x86, which runs on x86, x64 and ARM64 Windows -->
+    <Platforms>x64;x86</Platforms>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <PlatformTarget>$(Platform)</PlatformTarget>
+    <RuntimeIdentifier>win-$(Platform)</RuntimeIdentifier>
+    <SdlDll>..\..\sdk\SDL2-2.32.10\lib\$(Platform)\SDL2.dll</SdlDll>
+    <TccDir Condition="'$(Platform)' == 'x86'">..\..\sdk\tinycc-x86\</TccDir>
+    <TccDir Condition="'$(Platform)' != 'x86'">..\..\sdk\tinycc-x64\</TccDir>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\icon.ico</ApplicationIcon>
+    <!-- file properties (Details tab) and Help > About. Keep Version in step with sdk-test\menu\about.h -->
+    <Version>1.0.0</Version>
+    <Authors>steb-git</Authors>
+    <Company>steb-git</Company>
+    <Product>SGVCD300</Product>
+    <AssemblyTitle>SGVCD300 - Super Game VCD 300 player (WinUI)</AssemblyTitle>
+    <Description>Plays the Super Game VCD 300 disc's game menu and its NES games.</Description>
+    <Copyright>Copyright (c) 2026 steb-git</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- the single-file build (portable\build.cmd) passes EngineDir=..\..\portable\build\x64\ : an engine.dll
+         with the menu pages and games inside it, so no pages folder is shipped -->
+    <EngineDir Condition="'$(EngineDir)' == ''">..\engine\</EngineDir>
+    <!-- the public repository (SGVCD300-Recomp, src\winui\) passes its own paths for these from build.cmd -->
+    <ControlsTxt Condition="'$(ControlsTxt)' == ''">..\..\sdk-test\menu\CONTROLS.txt</ControlsTxt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(SingleFile)' == 'true'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <!-- leave out the unused parts of .NET and the Windows API projection: 67 MB -> 34 MB (Recompiled-Modern, x86).
+         partial = only libraries marked trimmable are cut; the app's own code is kept whole. Self-test passes. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <!-- no debug information: it would store this PC's folder names in the published program -->
+    <DebugType>none</DebugType>
+    <TrimMode>partial</TrimMode>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- the WinUI resource index is found by the program's own name (<name>.pri), so the single file is
+         built under its final name; renaming the .exe afterwards would break it -->
+    <AssemblyName>SGVCD300-WinUI</AssemblyName>
+  </PropertyGroup>
+  <!-- bring-your-own-disc edition (byod\build.cmd: -c ReleaseBYOD -p:Edition=BYOD): no games or disc pictures
+       shipped; the player imports their own dump. Separate configuration name, so its obj\/bin\ are separate. -->
+  <PropertyGroup Condition="'$(Edition)' == 'BYOD'">
+    <DefineConstants>$(DefineConstants);BYOD</DefineConstants>
+    <AssemblyName>SGVCD300-BYOD</AssemblyName>
+    <AssemblyTitle>SGVCD300 Recompiled</AssemblyTitle>
+    <EngineDir>..\..\byod\engine\</EngineDir>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(EngineDir)engine.dll" Link="engine.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(SdlDll)" Link="SDL2.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\icon.ico" Link="icon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\crine.png" Link="crine.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(ControlsTxt)" Link="CONTROLS.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- TinyCC (LGPL 2.1, unmodified) next to engine.dll: compiles the games on the player's PC (recomp_rt.c) -->
+    <None Include="$(TccDir)libtcc.dll" Link="libtcc.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(TccDir)include\tccdefs.h" Link="include\tccdefs.h" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(TccDir)lib\libtcc1.a" Link="lib\libtcc1.a" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD_PARTY_NOTICES.txt" Link="THIRD_PARTY_NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Condition="'$(SingleFile)' != 'true' and '$(Edition)' != 'BYOD'" Include="..\..\sdk-test\menu\pages\*.bmp" Link="pages\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- dotnet publish leaves out the app's resource index (SGVCD300.pri); without it the WinUI controls
+       (MenuBar and others) cannot find their templates and the window fails to load -->
+  <Target Name="CopyPriToPublish" AfterTargets="Publish" Condition="'$(SingleFile)' != 'true'">
+    <Copy SourceFiles="$(OutDir)$(AssemblyName).pri" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>

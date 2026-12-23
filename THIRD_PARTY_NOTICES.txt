@@ -1,0 +1,58 @@
+SGVCD300 uses the following software. Their licenses apply to those parts.
+
+SDL2 (Simple DirectMedia Layer) - zlib license
+  https://www.libsdl.org/   Copyright (C) 1997-2025 Sam Lantinga
+  All programs (sound, controllers, rumble; the window in the Classic programs).
+
+pl_mpeg - MIT license
+  https://github.com/phoboslab/pl_mpeg   Copyright (c) Dominic Szablewski
+  SGVCD300-Recompiled programs (decode the menu pictures from the player's own disc).
+
+Windows App SDK - MIT license (runtime redistributable under Microsoft's terms)
+  https://github.com/microsoft/WindowsAppSDK
+  Modern (WinUI) programs.
+
+Win2D - MIT license
+  https://github.com/microsoft/Win2D
+  Modern (WinUI) programs.
+
+.NET runtime - MIT license
+  https://github.com/dotnet/runtime
+  Modern (WinUI) programs (bundled, so nothing needs installing).
+
+TinyCC (Tiny C Compiler) - GNU Lesser General Public License, version 2.1
+  https://repo.or.cz/tinycc.git   Copyright (C) 2001-2004 Fabrice Bellard and the TinyCC contributors
+  All programs: recompiles the games into native code on the player's PC (the SGVCD300-Recompiled
+  programs when the disc is imported, the others when a game is first started, and again after play
+  when a game ran code its recompiled version lacked). Shipped unmodified as a separate library
+  (libtcc.dll with include\tccdefs.h and its runtime lib\libtcc1.a; i386 in the release programs),
+  built from commit 79ba990875c3c316f8cd06672896063e38f40887 (2026-11-28) with
+  win32\build-tcc.bat -c cl -t i386. The single-file programs carry a copy inside (the Classic ones
+  write it to %LOCALAPPDATA%\SGVCD300\tcc-<size>\, the Modern ones to the folder .NET unpacks them to).
+  You may replace libtcc.dll with your own build of TinyCC: put it next to the program's .exe (with
+  include\ and lib\), and it is used instead of the built-in copy. The complete source is available
+  at the address above; the full license text is in licenses\TinyCC-LGPL-2.1.txt (and TinyCC's
+  partial MIT relicensing statement in licenses\TinyCC-RELICENSING.txt). The game code it produces
+  on your PC is made from your own disc and is not distributed with this program.
+
+MIT license text (for pl_mpeg; the Microsoft projects use the same text with their own notice):
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions: The above copyright notice and this
+  permission notice shall be included in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+
+zlib license text (SDL2):
+
+  This software is provided 'as-is', without any express or implied warranty. In no event will the
+  authors be held liable for any damages arising from the use of this software. Permission is granted
+  to anyone to use this software for any purpose, including commercial applications, and to alter it
+  and redistribute it freely, subject to the following restrictions: 1. The origin of this software
+  must not be misrepresented; you must not claim that you wrote the original software. If you use this
+  software in a product, an acknowledgment in the product documentation would be appreciated but is
+  not required. 2. Altered source versions must be plainly marked as such, and must not be
+  misrepresented as being the original software. 3. This notice may not be removed or altered from any
+  source distribution.
