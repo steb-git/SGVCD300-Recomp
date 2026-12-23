@@ -40,7 +40,7 @@ The menu pictures come straight from your disc, with the bouncing arrow to pick 
 
 | Modern (Windows 11 style) | Classic (small and plain) |
 |---|---|
-| ![Contra in the Modern program](docs/screenshots/modern-game.png) | ![Bomb Jack in the Classic program](docs/screenshots/classic-game.png) |
+| ![Mighty Bomb Jack in the Modern program](docs/screenshots/modern-game.png) | ![Mighty Bomb Jack in the Classic program](docs/screenshots/classic-game.png) |
 
 Same games, same features. Pick the one you like, or the one your PC can run.
 
