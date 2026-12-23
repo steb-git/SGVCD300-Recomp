@@ -173,7 +173,7 @@ You need:
 - **Visual Studio 2022 or later**, or the free Build Tools, with **Desktop development with C++**.
 - For the Modern program, also the [.NET 10 SDK](https://dotnet.microsoft.com/download). The first build downloads the Windows App SDK and Win2D.
 
-Then run this in the repository folder:
+Then open a Command Prompt in the repository folder and run (in PowerShell, write `.\build.cmd`):
 
 ```
 build.cmd            builds both programs into bin\
